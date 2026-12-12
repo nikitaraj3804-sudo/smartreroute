@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Hub {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  city      String?
+  latitude  Float?
+  longitude Float?
+
+  connectionsFrom HubsConnection[] @relation("FromHub")
+  connectionsTo   HubsConnection[] @relation("ToHub")
+  orders          Order[]
+
+  @@map("hubs")
+}
+
+model HubsConnection {
+  id           Int    @id @default(autoincrement())
+  fromHubId    Int?   @map("from_hub_id")
+  toHubId      Int?   @map("to_hub_id")
+  transitHours Int?   @map("transit_hours")
+  distanceKm   Float? @map("distance_km")
+
+  fromHub Hub? @relation("FromHub", fields: [fromHubId], references: [id])
+  toHub   Hub? @relation("ToHub", fields: [toHubId], references: [id])
+
+  @@map("hubs_connections")
+}
+
+model Order {
+  id                 Int     @id @default(autoincrement())
+  destinationAddress String? @map("destination_address")
+  currentHubId       Int?    @map("current_hub_id")
+  status             String?
+
+  currentHub      Hub?             @relation(fields: [currentHubId], references: [id])
+  rerouteRequests RerouteRequest[]
+
+  @@map("orders")
+}
+
+model RerouteRequest {
+  id             Int     @id @default(autoincrement())
+  ordersId       Int?    @map("orders_id")
+  newAddress     String? @map("new_address")
+  requestsStatus String? @map("requests_status")
+
+  order Order? @relation(fields: [ordersId], references: [id])
+
+  @@map("reroute_requests")
+}
+
+
