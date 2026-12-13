@@ -1,20 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap');
 
 :root {
-  --page: #f3f5f8;
-  --paper: #ffffff;
-  --ink: #14213d;
-  --muted: #5e6c84;
-  --line: #d9e0ea;
-  --board: #0f3a7d;
-  --board-dark: #0b2d63;
+  color-scheme: dark;
+  --page: #0a1730;
+  --panel: #11284a;
+  --field: #0c1d38;
+  --ink: #e8eef8;
+  --muted: #9fb0ca;
+  --line: #27436f;
+  --board: #06101f;
   --signal: #ffc72c;
-  --ok: #1c7c54;
-  --ok-bg: #e4f3ec;
-  --fee: #a85d00;
-  --fee-bg: #fbefd9;
-  --no: #b3321f;
-  --no-bg: #f9e4e1;
+  --signal-hover: #ffd65c;
+  --ok: #6fd4a4;
+  --ok-bg: #103a2b;
+  --fee: #ffc266;
+  --fee-bg: #46330f;
+  --no: #ff9c8f;
+  --no-bg: #48201b;
 }
 
 * {
@@ -55,7 +57,7 @@ body {
 
 .order {
   padding: 22px;
-  background: var(--paper);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -75,24 +77,25 @@ body {
 
 .pill {
   padding: 3px 11px;
-  border-radius: 999px;
-  background: #e8ecf2;
+  background: #1b3763;
   color: var(--muted);
+  border-radius: 999px;
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
 .pill.shipped {
-  background: #dce7f8;
-  color: var(--board);
+  background: #1e4d96;
+  color: #fff;
 }
 
-/* The route, drawn like a station signboard */
+/* The route, drawn like an LED station board */
 .board {
   padding: 18px 14px 16px;
   overflow-x: auto;
   background: var(--board);
   color: #fff;
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 
@@ -159,7 +162,7 @@ body {
 
 .stop-note {
   display: block;
-  color: #b9c8e6;
+  color: #aebfdc;
   font-size: 0.8125rem;
 }
 
@@ -173,17 +176,22 @@ body {
 select {
   flex: 1 1 200px;
   padding: 10px 12px;
-  background: #fff;
+  background: var(--field);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 6px;
   font: inherit;
 }
 
+select option {
+  background: var(--field);
+  color: var(--ink);
+}
+
 button {
   padding: 10px 20px;
-  background: var(--board);
-  color: #fff;
+  background: var(--signal);
+  color: #0a1730;
   border: 0;
   border-radius: 6px;
   font: inherit;
@@ -192,7 +200,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: var(--board-dark);
+  background: var(--signal-hover);
 }
 
 button:disabled {
@@ -201,7 +209,7 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 3px solid #4c84f0;
+  outline: 3px solid #8db4ff;
   outline-offset: 2px;
 }
 
@@ -286,11 +294,113 @@ button:disabled {
   color: var(--muted);
 }
 
-.note {
-  max-width: 62ch;
-  margin: 32px 0 0;
+/* Information sections */
+.info {
+  margin-top: 56px;
+}
+
+.info h2 {
+  margin: 0 0 16px;
+  font: 700 1.5rem / 1.2 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.steps li::before {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--signal);
+  content: counter(step);
+  counter-increment: step;
+  font: 700 1.5rem / 1 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.steps h3 {
+  margin: 0 0 4px;
+  font-size: 1.0625rem;
+}
+
+.steps p {
+  margin: 0;
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+.rules {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  padding: 12px 16px;
+  border-left: 5px solid;
+  border-radius: 4px;
+}
+
+.rules strong {
+  display: block;
+}
+
+.rules .ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.rules .ok strong {
+  color: var(--ok);
+}
+
+.rules .fee {
+  background: var(--fee-bg);
+  border-color: var(--fee);
+}
+
+.rules .fee strong {
+  color: var(--fee);
+}
+
+.rules .no {
+  background: var(--no-bg);
+  border-color: var(--no);
+}
+
+.rules .no strong {
+  color: var(--no);
+}
+
+.about {
+  max-width: 62ch;
+  margin-top: 56px;
+  padding-top: 24px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.about p {
+  margin: 0 0 8px;
+}
+
+.about a {
+  color: var(--signal);
 }
 
 @media (max-width: 520px) {

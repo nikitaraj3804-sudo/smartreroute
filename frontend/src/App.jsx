@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
+// Shown in the rules section. Keep these in sync with server.js.
+const FEE_PER_KM = 2
+const MAX_EXTRA_KM = 1000
+
 const VERDICTS = {
   approved: { tone: 'ok', title: 'Approved, no extra charge' },
   approved_with_fee: { tone: 'fee', title: 'Approved with a fee' },
@@ -193,11 +197,54 @@ function App() {
         })}
       </div>
 
-      <p className="note">
-        A parcel only travels forward along its route, so cities it has already passed
-        aren't available. A longer new route adds a fee for each extra kilometre, and a
-        route that is far too long is declined.
-      </p>
+      <section className="info">
+        <h2>How it works</h2>
+        <ol className="steps">
+          <li>
+            <h3>Pick a city</h3>
+            <p>Choose where you want the parcel delivered instead.</p>
+          </li>
+          <li>
+            <h3>We check the route</h3>
+            <p>The system searches forward through the hub network from where your parcel is now.</p>
+          </li>
+          <li>
+            <h3>You get a verdict</h3>
+            <p>Approved, approved with a fee, or declined, with the reason.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section className="info">
+        <h2>How requests are decided</h2>
+        <ul className="rules">
+          <li className="ok">
+            <strong>Free</strong>
+            The new route is the same length as the original, or shorter.
+          </li>
+          <li className="fee">
+            <strong>With a fee</strong>
+            The new route is longer by up to {MAX_EXTRA_KM.toLocaleString('en-IN')} km. The fee is ₹{FEE_PER_KM} for each extra kilometre.
+          </li>
+          <li className="no">
+            <strong>Declined</strong>
+            The parcel has already passed that city, or the new route is more than {MAX_EXTRA_KM.toLocaleString('en-IN')} km longer.
+          </li>
+        </ul>
+      </section>
+
+      <footer className="about">
+        <p>
+          SmartReroute is a student project by Nikita Raj. The hubs and orders are simulated.
+          It is built with React, Node and Express, and PostgreSQL on Neon, and hosted on
+          Vercel and Render.
+        </p>
+        <p>
+          <a href="https://github.com/nikitaraj3804-sudo/smartreroute" target="_blank" rel="noreferrer">
+            View the code on GitHub
+          </a>
+        </p>
+      </footer>
     </main>
   )
 }
